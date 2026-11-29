@@ -8,7 +8,10 @@
       ...
     }:
     {
-      imports = [ inputs.hyprland.nixosModules.default ];
+      options.programs.hyprland.settings = lib.mkOption {
+        type = lib.types.attrs;
+        default = { };
+      };
 
       config = lib.mkIf (config.environment.desktop.windowManager == "hyprland") {
         environment = {
@@ -25,10 +28,6 @@
           package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
           portalPackage =
             inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-          plugins = with inputs.hyprland-plugins.packages.${pkgs.stdenv.hostPlatform.system}; [
-            # hyprbars
-            # hyprexpo
-          ];
         };
 
         xdg.portal = {
