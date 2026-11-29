@@ -204,7 +204,9 @@
               if (wsId <= 0) continue
               cmds.push("${grim}/bin/grim -o '" + m.name
                   + "' -t png -s 0.4 '" + bar.thumbDir
-                  + "/" + wsId + ".png'")
+                  + "/" + wsId + ".png.tmp' && mv -f '"
+                  + bar.thumbDir + "/" + wsId + ".png.tmp' '"
+                  + bar.thumbDir + "/" + wsId + ".png'")
               ids.push(wsId)
           }
           if (cmds.length === 0) return

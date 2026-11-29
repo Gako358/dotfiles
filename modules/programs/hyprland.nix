@@ -36,8 +36,8 @@
           config = {
             common.default = [ "gtk" ];
             hyprland.default = [
-              "gtk"
               "hyprland"
+              "gtk"
             ];
           };
           extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
