@@ -111,11 +111,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796284537,
-        "narHash": "sha256-JlDIb0Xc39pImSNC1WefS9cPvrvRiIbyQq6tWT0HUbU=",
+        "lastModified": 1796296684,
+        "narHash": "sha256-u4wgJeMpiT0NOmMdcyxxzM33NyxoIUTGfpgWI0G32Ak=",
         "owner": "Gako358",
         "repo": "emacs-flake",
-        "rev": "75f3cfbd0e8220ac2973b5248390753c0ce23634",
+        "rev": "49a282581f9fe95680b819236bb28f73c1a14f4a",
         "type": "github"
       },
       "original": {
