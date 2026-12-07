@@ -58,14 +58,9 @@
           if (!path) return
           applyProc.command = ["sh", "-c",
               "set -e; P=\"$1\"; HYPRCTL=\"${hyprland}/bin/hyprctl\"; JQ=\"${jq}/bin/jq\"; " +
-              "\"$HYPRCTL\" monitors -j 2>/dev/null | \"$JQ\" -r '.[] | [.name, .description] | @tsv' | " +
-              "while IFS=$(printf '\\t') read -r name description; do " +
-              "  if [ -n \"$description\" ]; then " +
-              "    \"$HYPRCTL\" hyprpaper wallpaper \"desc:$description,$P\" >/dev/null || " +
-              "      \"$HYPRCTL\" hyprpaper wallpaper \"$name,$P\" >/dev/null; " +
-              "  else " +
-              "    \"$HYPRCTL\" hyprpaper wallpaper \"$name,$P\" >/dev/null; " +
-              "  fi; " +
+              "\"$HYPRCTL\" monitors -j 2>/dev/null | \"$JQ\" -r '.[].name' | " +
+              "while read -r name; do " +
+              "  \"$HYPRCTL\" hyprpaper wallpaper \"$name,$P\" >/dev/null; " +
               "done; " +
               "STATE=\"$HOME/.local/state/quickshell\"; " +
               "mkdir -p \"$STATE\"; " +
