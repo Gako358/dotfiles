@@ -72,6 +72,7 @@ _: {
               ];
             };
             reviewStandardsFile = "${config.home.homeDirectory}/Projects/emacs-flake/emacs/eca/skills/review-standards/SKILL.md";
+            dockerMcp.enable = true;
           };
         })
       ];

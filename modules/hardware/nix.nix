@@ -33,11 +33,7 @@ _: {
             "ca-derivations"
           ];
           auto-optimise-store = true;
-          trusted-users = [
-            "root"
-            "merrinx"
-            "@wheel"
-          ];
+          trusted-users = [ "root" ];
           download-buffer-size = 524288000;
         };
         optimise = {

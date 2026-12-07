@@ -4,6 +4,7 @@ _: {
       direnv = {
         enable = true;
         nix-direnv.enable = true;
+        stdlib = "nix_direnv_manual_reload";
       };
     };
     home.sessionVariables = {

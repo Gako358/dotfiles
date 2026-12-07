@@ -36,6 +36,10 @@ _: {
           directory = ".local/share/keyrings";
           mode = "0700";
         }
+        {
+          directory = ".local/share/docker";
+          mode = "0700";
+        }
       ]
       ++ lib.optional (config.environment.desktop.windowManager == "gnome") "Desktop"
       ++ lib.optionals config.environment.desktop.develop developSpecificDirs;

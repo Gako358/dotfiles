@@ -1,10 +1,14 @@
-_: {
+{ inputs, ... }:
+{
   flake.nixosModules.programs-docker =
     {
+      config,
       pkgs,
       ...
     }:
     {
+      imports = [ inputs.emacs-flake.nixosModules.eca-docker-proxy ];
+
       virtualisation = {
         podman.enable = true;
         docker = {
@@ -13,12 +17,18 @@ _: {
           daemon.settings = {
             data-root = "/opt/docker";
           };
+          rootless = {
+            enable = true;
+            setSocketVariable = true;
+          };
         };
       };
       environment.systemPackages = with pkgs; [
         docker-compose
       ];
-
-      users.users.merrinx.extraGroups = [ "docker" ];
+      services.eca-docker-proxy = {
+        enable = config.environment.desktop.develop;
+        users = [ "merrinx" ];
+      };
     };
 }
