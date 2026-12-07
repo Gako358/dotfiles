@@ -52,11 +52,11 @@
     "bivrost": {
       "flake": false,
       "locked": {
-        "lastModified": 1796676136,
-        "narHash": "sha256-NKCqCta+gVfLgGzaQxmbAlcxV6I7Z/XOvL3PnyvfDBY=",
+        "lastModified": 1796680162,
+        "narHash": "sha256-2022jvIhhlxt2t01OV65y4ALtn1CXa492fEAGnsmC4I=",
         "owner": "gako358",
         "repo": "bivrost",
-        "rev": "0ae31c27044c2ef7bbd11b07e3dd2c70a17bc327",
+        "rev": "88735ce8f8cf0aa43bea8e8eb4bb78349835d0a5",
         "type": "github"
       },
       "original": {
@@ -111,11 +111,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796678044,
-        "narHash": "sha256-Fjw78gOZ5Tp5Ve4h16q7eaZkRPpG7XwN86Z44tWILNk=",
+        "lastModified": 1796680230,
+        "narHash": "sha256-WolZE5/ta92q6R24qFfrTuJGy1JHX3qAL9NrswdoTAk=",
         "owner": "Gako358",
         "repo": "emacs-flake",
-        "rev": "7758a4655678f43b41026f586c567d65fa457398",
+        "rev": "9558e7692426b2d5943e3359fc0e96125f0cdb3e",
         "type": "github"
       },
       "original": {

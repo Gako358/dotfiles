@@ -1,18 +1,18 @@
 {
-  base00 = "1a1a1a"; # bivrost0 - Base dark background color
-  base01 = "303035"; # bivrost2 - Alternate dark background
-  base02 = "3B4252"; # bivrost1 - Dark bluish color
-  base03 = "434C5E"; # bivrost3 - Lighter blue color
-  base04 = "4C566A"; # bivrost4 - Grayish blue color
-  base05 = "cbcbcb"; # bivrost5 - Base foreground, warm white
-  base06 = "E5E9F0"; # bivrost6 - White bluish color
-  base07 = "ECEFF4"; # bivrost7 - Grayish white color
-  base08 = "BF616A"; # bivrost12 - Red
-  base09 = "D08770"; # bivrost13 - Light orange
-  base0A = "EBCB8B"; # bivrost14 - Yellow
-  base0B = "A3BE8C"; # bivrost15 - Green
-  base0C = "8FBCBB"; # bivrost8 - Cyan
-  base0D = "719cd6"; # bivrost9 - Blue
-  base0E = "B48EAD"; # bivrost16 - Lime green / Magenta
-  base0F = "5E81AC"; # bivrost11 - Gray blue
+  base00 = "0d1117"; # bivrost0 - Base dark background color
+  base01 = "161b22"; # bivrost2 - Alternate dark background
+  base02 = "21252c"; # bivrost1 - Dark gray
+  base03 = "2f353c"; # bivrost3 - Lighter gray
+  base04 = "6e7681"; # bivrost4 - Muted gray
+  base05 = "c9d1d9"; # bivrost5 - Base foreground
+  base06 = "eef5fc"; # bivrost6 - White bluish color
+  base07 = "ffffff"; # bivrost7 - White color
+  base08 = "ff7a70"; # bivrost12 - Red
+  base09 = "f5b8a5"; # bivrost13 - Coral (Neon)
+  base0A = "f1e170"; # bivrost14 - Yellow (Argon)
+  base0B = "b6d162"; # bivrost15 - Green (Xenon)
+  base0C = "82d2cf"; # bivrost8 - Cyan (Radon)
+  base0D = "7ac1ff"; # bivrost9 - Blue
+  base0E = "bc9afa"; # bivrost16 - Purple (Krypton)
+  base0F = "57a5ff"; # bivrost11 - Deep blue
 }
