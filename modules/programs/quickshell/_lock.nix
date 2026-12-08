@@ -1671,15 +1671,15 @@ in
 
                               // Classic sticky-yellow — warm amber-ish tint.
                               gradient: Gradient {
-                                  GradientStop { position: 0.0; color: "#f7e96b" }
-                                  GradientStop { position: 1.0; color: "#f0de55" }
+                                  GradientStop { position: 0.0; color: "${c "base0A"}" }
+                                  GradientStop { position: 1.0; color: Qt.darker("${c "base0A"}", 1.05) }
                               }
 
                               // Subtle "folded corner" accent at top-left
                               Rectangle {
                                   x: 0; y: 0
                                   width: 22; height: 22
-                                  color: "#e0c93a"
+                                  color: Qt.darker("${c "base0A"}", 1.12)
                                   radius: 2
 
                                   // Diagonal line to fake a crease
@@ -1688,7 +1688,7 @@ in
                                       width: 36; height: 1
                                       rotation: 45
                                       transformOrigin: Item.Left
-                                      color: "#c8b420"
+                                      color: Qt.darker("${c "base0A"}", 1.25)
                                       opacity: 0.6
                                   }
                               }
@@ -1701,7 +1701,7 @@ in
                                   anchors.right: parent.right
                                   height: 30
                                   radius: 2
-                                  color: "#e8d040"
+                                  color: Qt.darker("${c "base0A"}", 1.08)
 
                                   Rectangle {
                                       anchors.bottom: parent.bottom
@@ -1724,7 +1724,7 @@ in
                                       Text {
                                           Layout.fillWidth: true
                                           text: "Leave a message!"
-                                          color: "#5a4a00"
+                                          color: "${ca "base00" "cc"}"
                                           font.family: "Segoe UI"
                                           font.pixelSize: 11
                                           font.weight: Font.DemiBold
@@ -1736,13 +1736,13 @@ in
                                           width:  18
                                           height: 18
                                           radius: 3
-                                          color:  clearHover.hovered ? "#c8b420" : "transparent"
+                                          color:  clearHover.hovered ? Qt.darker("${c "base0A"}", 1.25) : "transparent"
                                           Behavior on color { ColorAnimation { duration: 100 } }
 
                                           Text {
                                               anchors.centerIn: parent
                                               text: "✕"
-                                              color: "#5a4a00"
+                                              color: "${ca "base00" "cc"}"
                                               font.family: "Segoe UI"
                                               font.pixelSize: 10
                                               font.bold: true
@@ -1782,7 +1782,7 @@ in
                                               anchors.left:   parent.left
                                               anchors.right:  parent.right
                                               height: 1
-                                              color: "#c8b42066"
+                                              color: "${ca "base00" "22"}"
                                           }
                                       }
                                   }
@@ -1800,7 +1800,7 @@ in
                                   anchors.rightMargin:  8
                                   anchors.bottomMargin: 6
 
-                                  color: "#3a2e00"
+                                  color: "${c "base00"}"
                                   font.family: "Segoe UI"
                                   font.pixelSize: 13
                                   wrapMode: TextEdit.Wrap
@@ -1812,7 +1812,7 @@ in
                                       visible: noteInput.text === "" && !noteInput.activeFocus
                                       anchors.fill: parent
                                       text: "Write a note while I'm away…"
-                                      color: "#9a8a30"
+                                      color: "${ca "base00" "80"}"
                                       font.family: "Segoe UI"
                                       font.pixelSize: 13
                                       font.italic: true
