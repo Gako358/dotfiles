@@ -1,142 +1,235 @@
-name: "Pull Request Checker"
+name: "PR check"
 
 on:
   pull_request: {}
 
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BUILD_HOSTS: '["terangreal","tuathaan"]'
+
 jobs:
-  generate_matrix:
+  matrix:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     outputs:
-      checks: ${{ steps.gen_checks.outputs.checks }}
-      packages: ${{ steps.gen_packages.outputs.packages }}
+      build_hosts: ${{ steps.matrix.outputs.build_hosts }}
+      eval_hosts: ${{ steps.matrix.outputs.eval_hosts }}
+      packages: ${{ steps.matrix.outputs.packages }}
+      merge_sha: ${{ steps.matrix.outputs.merge_sha }}
+      base_sha: ${{ steps.matrix.outputs.base_sha }}
     steps:
-      - name: Clone repository
-        uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          token: "${{ secrets.TEST_TOKEN }}"
-      - name: Install nix
-        uses: cachix/install-nix-action@v31
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Set up Nix
+        uses: ./.github/actions/setup-nix
         with:
-          extra_nix_config: |
-            auto-optimise-store = true
-            access-tokens = github.com=${{ secrets.TEST_TOKEN }}
-            experimental-features = nix-command flakes
-            substituters = https://cache.nixos.org/ https://nix-community.cachix.org https://merrinx.cachix.org
-            trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= merrinx.cachix.org-1:xxPuUGRPdYkH1eAUy1hLXt9w3GCfKTFVrkiWdlPEN9E= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=
-          install_url: https://releases.nixos.org/nix/nix-2.32.5/install
-      - name: Generate flake.json
-        run: nix flake show --json > flake.json
-      - id: gen_packages
+          github-token: "${{ secrets.TEST_TOKEN || github.token }}"
+      - name: Compute matrix
+        id: matrix
         run: |
-          packages=$(jq -c '.packages."x86_64-linux" | keys' < flake.json)
-          echo "packages=$packages" >> "$GITHUB_OUTPUT"
-      - id: gen_checks
-        run: |
-          checks=$(jq -c '.checks."x86_64-linux" | keys' < flake.json)
-          echo "checks=$checks" >> "$GITHUB_OUTPUT"
+          all_hosts=$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)
+          missing=$(jq -cn --argjson b "$BUILD_HOSTS" --argjson a "$all_hosts" '$b - $a')
+          if [ "$missing" != "[]" ]; then
+            echo "::error::BUILD_HOSTS missing from nixosConfigurations: $missing" >&2
+            exit 1
+          fi
+          eval_hosts=$(jq -cn --argjson a "$all_hosts" --argjson b "$BUILD_HOSTS" \
+            '($a - $b) as $nonbuild | [$nonbuild[] | select(startswith("installer-") | not)]')
+          packages=$(nix eval --json .#packages.x86_64-linux --apply builtins.attrNames)
+          merge_sha=$(git rev-parse HEAD)
+          base_sha=$(git rev-parse HEAD^1)
+          {
+            echo "build_hosts=$BUILD_HOSTS"
+            echo "eval_hosts=$eval_hosts"
+            echo "packages=$packages"
+            echo "merge_sha=$merge_sha"
+            echo "base_sha=$base_sha"
+          } >> "$GITHUB_OUTPUT"
 
-  build_checks:
+  build-host:
+    needs: [matrix]
     runs-on: ubuntu-24.04
-    needs: [generate_matrix]
+    timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 5
       matrix:
-        check: ${{ fromJson(needs.generate_matrix.outputs.checks) }}
+        host: ${{ fromJSON(needs.matrix.outputs.build_hosts) }}
     steps:
-      - name: Clone repository
-        uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          token: "${{ secrets.TEST_TOKEN }}"
-      - name: Install nix
-        uses: cachix/install-nix-action@v31
+          ref: ${{ needs.matrix.outputs.merge_sha }}
+          persist-credentials: false
+      - name: Set up Nix
+        uses: ./.github/actions/setup-nix
         with:
-          extra_nix_config: |
-            auto-optimise-store = true
-            access-tokens = github.com=${{ secrets.TEST_TOKEN }}
-            experimental-features = nix-command flakes
-            substituters = https://cache.nixos.org/ https://nix-community.cachix.org https://merrinx.cachix.org
-            trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= merrinx.cachix.org-1:xxPuUGRPdYkH1eAUy1hLXt9w3GCfKTFVrkiWdlPEN9E= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=
-          install_url: https://releases.nixos.org/nix/nix-2.32.5/install
-      - name: Set up cachix
-        uses: cachix/cachix-action@v17
+          github-token: "${{ secrets.TEST_TOKEN || github.token }}"
+          free-disk: "true"
+          cachix-push: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          cachix-auth-token: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+          extra-nix-config: |
+            max-jobs = 2
+            cores = 2
+            max-silent-time = 1800
+      - name: Build host
+        env:
+          HOST: ${{ matrix.host }}
+          BASE_SHA: ${{ needs.matrix.outputs.base_sha }}
+        run: |
+          bash .github/scripts/host-check.sh --mode build --host "$HOST" --base-ref "github:$GITHUB_REPOSITORY/$BASE_SHA" --head-ref . --out "$RUNNER_TEMP/host-$HOST"
+      - name: Upload host artifact
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: merrinx
-          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-          skipPush: true
-      - name: Build the check
-        run: nix build .#checks.x86_64-linux.${{ matrix.check }} --no-link
+          name: host-${{ matrix.host }}
+          path: ${{ runner.temp }}/host-${{ matrix.host }}
+          retention-days: 7
+          if-no-files-found: warn
 
-  build_flake:
+  eval-host:
+    needs: [matrix]
+    if: needs.matrix.outputs.eval_hosts != '[]'
     runs-on: ubuntu-24.04
-    needs: [generate_matrix]
+    timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 5
       matrix:
-        package: ${{ fromJson(needs.generate_matrix.outputs.packages) }}
+        host: ${{ fromJSON(needs.matrix.outputs.eval_hosts) }}
     steps:
-      - name: Clone repository
-        uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          token: "${{ secrets.TEST_TOKEN }}"
-      - name: Install nix
-        uses: cachix/install-nix-action@v31
+          ref: ${{ needs.matrix.outputs.merge_sha }}
+          persist-credentials: false
+      - name: Set up Nix
+        uses: ./.github/actions/setup-nix
         with:
-          extra_nix_config: |
-            auto-optimise-store = true
-            access-tokens = github.com=${{ secrets.TEST_TOKEN }}
-            experimental-features = nix-command flakes
-            substituters = https://cache.nixos.org/ https://nix-community.cachix.org https://merrinx.cachix.org
-            trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= merrinx.cachix.org-1:xxPuUGRPdYkH1eAUy1hLXt9w3GCfKTFVrkiWdlPEN9E= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=
-          install_url: https://releases.nixos.org/nix/nix-2.32.5/install
-      - name: Set up cachix
-        uses: cachix/cachix-action@v17
-        with:
-          name: merrinx
-          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-          pathsToPush: result
-      - name: Build the package
-        run: nix build .#${{ matrix.package }} --out-link result
-
-  check_flake:
-    runs-on: ubuntu-24.04
-    needs: [generate_matrix]
-    continue-on-error: true
-    steps:
-      - name: Clean up root space and mount /nix on /mnt
+          github-token: "${{ secrets.TEST_TOKEN || github.token }}"
+      - name: Evaluate host
+        env:
+          HOST: ${{ matrix.host }}
+          BASE_SHA: ${{ needs.matrix.outputs.base_sha }}
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
-          sudo rm -rf /opt/hostedtoolcache /opt/microsoft
-          sudo rm -rf /usr/local/share/boost /usr/local/.ghcup
-          sudo rm -rf /usr/share/swift /usr/local/graalvm
-          sudo apt-get clean
+          bash .github/scripts/host-check.sh --mode eval --host "$HOST" --base-ref "github:$GITHUB_REPOSITORY/$BASE_SHA" --head-ref . --out "$RUNNER_TEMP/host-$HOST"
+      - name: Upload host artifact
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: host-${{ matrix.host }}
+          path: ${{ runner.temp }}/host-${{ matrix.host }}
+          retention-days: 7
+          if-no-files-found: warn
 
-          sudo mkdir -p /nix
-          sudo mkdir -p /mnt/nix
-          sudo mount --bind /mnt/nix /nix
-          sudo chown -R runner:runner /nix
+  flake-check:
+    needs: [matrix]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: ${{ needs.matrix.outputs.merge_sha }}
+          persist-credentials: false
+      - name: Set up Nix
+        uses: ./.github/actions/setup-nix
+        with:
+          github-token: "${{ secrets.TEST_TOKEN || github.token }}"
+          free-disk: "true"
+      - name: Run flake check
+        run: nix flake check --keep-going --all-systems --print-build-logs
 
-          df -h
-      - name: Clone repository
-        uses: actions/checkout@v5
+  build-package:
+    needs: [matrix]
+    if: needs.matrix.outputs.packages != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.matrix.outputs.packages) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          token: "${{ secrets.TEST_TOKEN }}"
-      - name: Install nix
-        uses: cachix/install-nix-action@v31
+          ref: ${{ needs.matrix.outputs.merge_sha }}
+          persist-credentials: false
+      - name: Set up Nix
+        uses: ./.github/actions/setup-nix
         with:
-          extra_nix_config: |
-            auto-optimise-store = true
-            access-tokens = github.com=${{ secrets.TEST_TOKEN }}
-            experimental-features = nix-command flakes
-            substituters = https://cache.nixos.org/ https://nix-community.cachix.org https://merrinx.cachix.org
-            trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= merrinx.cachix.org-1:xxPuUGRPdYkH1eAUy1hLXt9w3GCfKTFVrkiWdlPEN9E= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=
-          install_url: https://releases.nixos.org/nix/nix-2.32.5/install
-      - name: Set up cachix
-        uses: cachix/cachix-action@v17
+          github-token: "${{ secrets.TEST_TOKEN || github.token }}"
+          cachix-push: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          cachix-auth-token: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+      - name: Build package
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: nix build ".#packages.x86_64-linux.$PACKAGE" --no-link --print-build-logs
+
+  report:
+    needs: [matrix, build-host, eval-host, flake-check, build-package]
+    if: ${{ !cancelled() && needs.matrix.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          name: merrinx
-          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
-          skipPush: true
-      - name: Run generic check
-        run: nix flake check --keep-going
+          ref: ${{ needs.matrix.outputs.merge_sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Download host artifacts
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: host-*
+          path: ${{ runner.temp }}/results
+      - name: Extract base flake.lock
+        run: git show HEAD^1:flake.lock > "$RUNNER_TEMP/base.lock"
+      - name: Write needs.json
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: printf '%s' "$NEEDS" > "$RUNNER_TEMP/needs.json"
+      - name: Generate risk report
+        env:
+          RESULTS_DIR: ${{ runner.temp }}/results
+          BASE_LOCK: ${{ runner.temp }}/base.lock
+          HEAD_LOCK: flake.lock
+          NEEDS_JSON: ${{ runner.temp }}/needs.json
+          BUILD_HOSTS: ${{ needs.matrix.outputs.build_hosts }}
+          EVAL_HOSTS: ${{ needs.matrix.outputs.eval_hosts }}
+          BASE_SHA: ${{ needs.matrix.outputs.base_sha }}
+          HEAD_SHA: ${{ needs.matrix.outputs.merge_sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUT: ${{ runner.temp }}/report.md
+        run: bash .github/scripts/risk-report.sh
+      - name: Append report to step summary
+        run: cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Post sticky comment
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash .github/scripts/sticky-comment.sh "$PR_NUMBER" "$RUNNER_TEMP/report.md"
+
+  ci-ok:
+    needs: [matrix, build-host, eval-host, flake-check, build-package]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Evaluate aggregate result
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -e '.matrix.result == "success" and ([.[] | .result] | all(. == "success" or . == "skipped"))' <<<"$NEEDS"
