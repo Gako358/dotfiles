@@ -12,6 +12,7 @@
           nixfmt.enable = true;
           shellcheck.enable = true;
           beautysh.enable = true;
+          actionlint.enable = true;
         };
       };
     };
