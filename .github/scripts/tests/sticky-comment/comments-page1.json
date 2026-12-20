@@ -1,0 +1,12 @@
+[
+  {
+    "id": 1001,
+    "user": { "login": "github-actions[bot]" },
+    "body": "<!-- dotfiles-ci:risk-report -->\nOld report body"
+  },
+  {
+    "id": 1002,
+    "user": { "login": "someone-else" },
+    "body": "<!-- dotfiles-ci:risk-report -->\nImpersonating comment"
+  }
+]

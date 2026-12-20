@@ -1,0 +1,8 @@
+flake-utils	unchanged	github	numtide	flake-utils	3333333cccccccccccccccccccccccccccccccc	3333333cccccccccccccccccccccccccccccccc	1640000000	1640000000	false
+gitlab-input	updated	gitlab	foo	bar	4444444dddddddddddddddddddddddddddddddd	5555555eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee	1690000000	1691000000	false
+new-input	added	github	acme	widget		6666666ffffffffffffffffffffffffffffffff		1702000000	false
+nixpkgs	updated	github	nixos	nixpkgs	1111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	2222222bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb	1700000000	1701000000	false
+other-type-input	updated	git			9999999aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	8888888bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb	1670000000	1671000000	false
+removed-input	removed	github	acme	legacy	7777777000000000000000000000000000000a		1660000000		false
+renamed-source	source-changed	github	foo	pkg	8888888111111111111111111111111111111b	8888888111111111111111111111111111111b	1650000000	1650000000	false
+zen-browser	updated	github	zen-browser	zen-browser	aaaa111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa	bbbb222bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb	1680000000	1681000000	true

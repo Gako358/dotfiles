@@ -1,0 +1,4 @@
+<!-- dotfiles-ci:risk-report -->
+## What might break
+
+**Risk: LOW**
