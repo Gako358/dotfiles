@@ -1,0 +1,7 @@
+{
+  "matrix": { "result": "success" },
+  "build-host": { "result": "success" },
+  "eval-host": { "result": "success" },
+  "flake-check": { "result": "success" },
+  "build-package": { "result": "failure" }
+}
