@@ -1,0 +1,118 @@
+{
+  "nodes": {
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "flake-utils": "flake-utils",
+        "gitlab-input": "gitlab-input",
+        "removed-input": "removed-input",
+        "renamed-source": "renamed-source",
+        "zen-browser": "zen-browser",
+        "other-type-input": "other-type-input",
+        "follows-input": [
+          "nixpkgs"
+        ]
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1700000000,
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "1111111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "flake-utils": {
+      "locked": {
+        "lastModified": 1640000000,
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "3333333cccccccccccccccccccccccccccccccc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
+    "gitlab-input": {
+      "locked": {
+        "lastModified": 1690000000,
+        "owner": "foo",
+        "repo": "bar",
+        "rev": "4444444dddddddddddddddddddddddddddddddd",
+        "type": "gitlab"
+      },
+      "original": {
+        "owner": "foo",
+        "repo": "bar",
+        "type": "gitlab"
+      }
+    },
+    "removed-input": {
+      "locked": {
+        "lastModified": 1660000000,
+        "owner": "acme",
+        "repo": "legacy",
+        "rev": "7777777000000000000000000000000000000a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "acme",
+        "repo": "legacy",
+        "type": "github"
+      }
+    },
+    "renamed-source": {
+      "locked": {
+        "lastModified": 1650000000,
+        "owner": "foo",
+        "repo": "pkg",
+        "rev": "8888888111111111111111111111111111111b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "foo",
+        "ref": "old-branch",
+        "repo": "pkg",
+        "type": "github"
+      }
+    },
+    "zen-browser": {
+      "locked": {
+        "lastModified": 1680000000,
+        "owner": "zen-browser",
+        "repo": "zen-browser",
+        "rev": "aaaa111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zen-browser",
+        "repo": "zen-browser",
+        "rev": "aaaa111aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "github"
+      }
+    },
+    "other-type-input": {
+      "locked": {
+        "lastModified": 1670000000,
+        "rev": "9999999aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "type": "git",
+        "url": "https://example.com/repo.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://example.com/repo.git"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

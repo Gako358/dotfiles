@@ -1,0 +1,2 @@
+api --paginate repos/acme/demo/issues/42/comments
+api --method POST repos/acme/demo/issues/42/comments -F body=@BODY_FILE

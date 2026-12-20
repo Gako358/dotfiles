@@ -1,0 +1,44 @@
+name: "Setup Nix"
+description: "Install Nix with the repository's substituters, optionally freeing disk space and pushing to cachix."
+
+inputs:
+  github-token:
+    description: "Value for the Nix access-tokens github.com= entry."
+    default: "${{ github.token }}"
+  free-disk:
+    description: "When 'true', run free-disk.sh before installing Nix."
+    default: "false"
+  cachix-push:
+    description: "When 'true' and cachix-auth-token is set, push built paths to cachix in daemon mode."
+    default: "false"
+  cachix-auth-token:
+    description: "Cachix auth token."
+    default: ""
+  extra-nix-config:
+    description: "Appended verbatim to extra_nix_config."
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Free disk space
+      if: inputs.free-disk == 'true'
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/../../scripts/free-disk.sh"
+    - name: Install Nix
+      uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31
+      with:
+        install_url: https://releases.nixos.org/nix/nix-2.32.5/install
+        extra_nix_config: |
+          auto-optimise-store = true
+          access-tokens = github.com=${{ inputs.github-token }}
+          experimental-features = nix-command flakes
+          substituters = https://cache.nixos.org/ https://nix-community.cachix.org https://merrinx.cachix.org https://merrinx-emacs.cachix.org https://hyprland.cachix.org
+          trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= merrinx.cachix.org-1:xxPuUGRPdYkH1eAUy1hLXt9w3GCfKTFVrkiWdlPEN9E= merrinx-emacs.cachix.org-1:raHdfOzHuUJ02k7FuPa9Hfk87sNeQLUNyISGZqgmKCc= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=
+          ${{ inputs.extra-nix-config }}
+    - name: Set up cachix
+      if: inputs.cachix-push == 'true' && inputs.cachix-auth-token != ''
+      uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+      with:
+        name: merrinx
+        authToken: "${{ inputs.cachix-auth-token }}"

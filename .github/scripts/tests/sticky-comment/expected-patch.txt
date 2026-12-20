@@ -1,0 +1,2 @@
+api --paginate repos/acme/demo/issues/42/comments
+api --method PATCH repos/acme/demo/issues/comments/1001 -F body=@BODY_FILE
