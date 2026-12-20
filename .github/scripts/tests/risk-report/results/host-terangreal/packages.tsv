@@ -1,0 +1,4 @@
+U	 	linux	6.18.68	6.19.2
+U	 	systemd	262.2	263.0
+U	 	hyprland	0.56.1	0.57.0+date=2026-12-19_4e734b4
+R	*	old-pkg	1.2.3	

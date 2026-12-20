@@ -1,0 +1,5 @@
+error: builder for '/nix/store/xxxx-tuathaan-system.drv' failed with exit code 1
+       last 10 log lines:
+       > building tuathaan configuration
+       > compiling systemd-boot entries
+       > error: assertion failed: hardware.cpu.amd.updateMicrocode

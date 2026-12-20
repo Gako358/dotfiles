@@ -1,0 +1,75 @@
+{
+  "nodes": {
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "pinned-stale": "pinned-stale",
+        "unpinned-stale": "unpinned-stale",
+        "mugge": "mugge",
+        "new-input": "new-input"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1799500000,
+        "narHash": "sha256-nixpkgs-new",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "0000000000000000000000000000000000new1",
+        "type": "github"
+      },
+      "original": { "owner": "nixos", "repo": "nixpkgs", "type": "github" }
+    },
+    "pinned-stale": {
+      "locked": {
+        "lastModified": 1577836800,
+        "narHash": "sha256-pinned",
+        "owner": "example",
+        "repo": "pinned",
+        "rev": "pinnedrevpinnedrevpinnedrevpinnedrevpi1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "example",
+        "repo": "pinned",
+        "rev": "pinnedrevpinnedrevpinnedrevpinnedrevpi1",
+        "type": "github"
+      }
+    },
+    "unpinned-stale": {
+      "locked": {
+        "lastModified": 1577836800,
+        "narHash": "sha256-unpinned",
+        "owner": "example",
+        "repo": "unpinned",
+        "rev": "unpinnedrevunpinnedrevunpinnedrevunpin1",
+        "type": "github"
+      },
+      "original": { "owner": "example", "repo": "unpinned", "type": "github" }
+    },
+    "mugge": {
+      "locked": {
+        "lastModified": 1577836800,
+        "narHash": "sha256-mugge",
+        "owner": "example",
+        "repo": "mugge",
+        "rev": "muggerevmuggerevmuggerevmuggerevmugger1",
+        "type": "github"
+      },
+      "original": { "owner": "example", "repo": "mugge", "type": "github" }
+    },
+    "new-input": {
+      "locked": {
+        "lastModified": 1799000000,
+        "narHash": "sha256-new-input",
+        "owner": "example",
+        "repo": "newrepo",
+        "rev": "newinputrevnewinputrevnewinputrevnewin1",
+        "type": "github"
+      },
+      "original": { "owner": "example", "repo": "newrepo", "type": "github" }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
