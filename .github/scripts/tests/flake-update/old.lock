@@ -1,0 +1,42 @@
+{
+  "nodes": {
+    "mugge": {
+      "locked": {
+        "lastModified": 1700000000,
+        "narHash": "sha256-mugge-aaa",
+        "owner": "gako358",
+        "repo": "mugge",
+        "rev": "cccccccccc3333333333333333333333333333",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gako358",
+        "repo": "mugge",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1609459200,
+        "narHash": "sha256-nixpkgs-aaa",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "aaaaaaaaaa1111111111111111111111111111",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "mugge": "mugge",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

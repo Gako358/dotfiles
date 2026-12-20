@@ -1,0 +1,8 @@
+[U*] #1 foo 1.0 -> 1.1
+[U] #2 bar 2.0 -> 2.1
+[D] #3 baz 3.1 -> 3.0 x2
+[U] #4 hyprland 0.56.1 -> 0.57.0+date=2026-12-19_4e734b4
+[A+] #5 newpkg 1.0
+[R-] #6 oldpkg 0.9
+[C] #7 cfgpkg (config change)
+Closure size: 120 -> 125 (9 paths added, 4 paths removed, delta +5)
