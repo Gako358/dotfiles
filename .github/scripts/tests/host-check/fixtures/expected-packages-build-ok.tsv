@@ -1,0 +1,7 @@
+U	*	foo	1.0	1.1
+U		bar	2.0	2.1
+D		baz	3.1	3.0 x2
+U		hyprland	0.56.1	0.57.0+date=2026-12-19_4e734b4
+A	+	newpkg		1.0
+R	-	oldpkg	0.9	
+C		cfgpkg	(config change)	(config change)
