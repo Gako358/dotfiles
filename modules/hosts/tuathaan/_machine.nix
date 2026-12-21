@@ -49,17 +49,10 @@ in
   # Modules loaded
   program.obs.enable = true;
 
-  system = {
-    disks.extraStoreDisk.enable = false;
-    bluetooth.enable = true;
-    touchscreen.enable = true;
-  };
-
   service = {
     blueman.enable = true;
     tailscale.enable = true;
     touchpad.enable = true;
-
     protonvpn = {
       enable = true;
       autostart = false;
@@ -67,5 +60,11 @@ in
       endpoint = "95.173.205.163:51820";
       publicKey = "7fu30seb7WT0ViYGe/tkjNzqgJZM3hPa0QF0g/SXnQM=";
     };
+  };
+
+  system = {
+    disks.extraStoreDisk.enable = false;
+    bluetooth.enable = true;
+    touchscreen.enable = true;
   };
 }

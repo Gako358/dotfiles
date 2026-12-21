@@ -54,6 +54,7 @@ in
   };
 
   service = {
+    blueman.enable = true;
     sops.emergencyKeyFile = "/etc/sops/age/keys.txt";
     tailscale.enable = true;
     protonvpn = {
@@ -64,4 +65,6 @@ in
       publicKey = "7fu30seb7WT0ViYGe/tkjNzqgJZM3hPa0QF0g/SXnQM=";
     };
   };
+
+  system.bluetooth.enable = true;
 }
