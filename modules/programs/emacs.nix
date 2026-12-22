@@ -73,6 +73,14 @@ _: {
             };
             reviewStandardsFile = "${config.home.homeDirectory}/Projects/emacs-flake/emacs/eca/skills/review-standards/SKILL.md";
             dockerMcp.enable = true;
+            extraSettings = {
+              completion.model = "github-copilot/claude-sonnet-5.6";
+              rewrite.model = "github-copilot/claude-sonnet-5.6";
+              chatInline = {
+                agent = "solo";
+                model = "github-copilot/gpt-6.3-astra";
+              };
+            };
           };
         })
       ];
