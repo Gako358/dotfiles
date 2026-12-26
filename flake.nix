@@ -23,6 +23,15 @@
       url = "github:Gako358/emacs-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    flake-updater = {
+      url = "github:Gako358/flake-updater";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        import-tree.follows = "import-tree";
+        nixpkgs.follows = "nixpkgs";
+        pre-commit-hooks-nix.follows = "pre-commit-hooks-nix";
+      };
+    };
     hardware.url = "github:nixos/nixos-hardware";
     hyprland.url = "github:hyprwm/hyprland";
     hypridle = {

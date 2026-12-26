@@ -402,6 +402,9 @@
               "transmission-gtk",
               "org.kde.kdeconnect-settings",
               "org.pulseaudio.pavucontrol",
+              "io.github.gako358.FlakeUpdater",
+              "[.]?blueman-(manager|adapters|services)(-wrapped)?",
+              "org.blueman.(Manager|Adapters|Services)",
           }) do
               centeredFloat({ class = "^(" .. cls .. ")$" })
           end

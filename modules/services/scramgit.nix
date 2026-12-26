@@ -27,6 +27,7 @@ _: {
         dwm = "Projects/suckless/dwm";
         elmugge = "Projects/elmugge";
         emacs-flake = "Projects/emacs-flake";
+        flake-updater = "Projects/flake-updater";
         flakeUI = "Projects/flakeUI";
         gako358 = "Projects/gako358";
         interviews = "Projects/interviews";
