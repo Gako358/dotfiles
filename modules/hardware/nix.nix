@@ -36,6 +36,11 @@ _: {
           trusted-users = [ "root" ];
           download-buffer-size = 524288000;
         };
+        gc = {
+          automatic = true;
+          dates = "Mon *-*-* 11:00:00";
+          options = "--delete-older-than 4d";
+        };
         optimise = {
           automatic = true;
           dates = [ "weekly" ];
