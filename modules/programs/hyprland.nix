@@ -323,7 +323,6 @@
           hl.bind(k(mainMod, "Return"),               hl.dsp.exec_cmd(launch("ghostty")))
           hl.bind(k(mainMod, "D"),                    hl.dsp.exec_cmd("qs -c bivrost ipc call launcher toggle"))
           hl.bind(k(mainMod, "B"),                    hl.dsp.exec_cmd(toggle("ghostty --title=btop -e btm")))
-          hl.bind(k(mainMod, "R"),                    hl.dsp.exec_cmd(toggle("ghostty --title=ranger -e ranger")))
           hl.bind(k(mainMod, "S"),                    hl.dsp.exec_cmd(toggle("ghostty --title=spotify_player -e spotify_player")))
           hl.bind(k(mainMod, SECONDARY, "D"),         hl.dsp.exec_cmd(runOnce("hyprfm")))
           hl.bind(k(mainMod, SECONDARY, "L"),         hl.dsp.exec_cmd("qs -c bivrost ipc call lock lock"))
@@ -415,7 +414,6 @@
               "Proton Pass",
               "Spotify",
               "spotify_player",
-              "ranger",
               "btop",
           }) do
               centeredFloat({ title = "^(" .. t .. ")$" })
@@ -464,7 +462,6 @@
             pavucontrol
             poppler
             pulsemixer
-            ranger
             scrot
             slurp
             wayshot

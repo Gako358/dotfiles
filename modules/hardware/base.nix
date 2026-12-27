@@ -88,6 +88,26 @@ _: {
         # Pulled in transitively (build tool of another package); no direct use.
         config.permittedInsecurePackages = [ "pnpm-10.34.0" ];
         hostPlatform = lib.mkDefault "x86_64-linux";
+        overlays = [
+          (_: prev: {
+            # nixpkgs' metadata check expects version 2023, but mimeo's setup.py
+            # sets 2023.4.10.20.9.37.
+            mimeo = prev.mimeo.overridePythonAttrs { dontCheckPythonMetadata = true; };
+            pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+              (_: pyPrev: {
+                # pgadmin dependency; pins flit-core below nixpkgs' 4.x, which also
+                # rejects its misspelt `author` key.
+                flask-principal = pyPrev.flask-principal.overridePythonAttrs (old: {
+                  postPatch = (old.postPatch or "") + ''
+                    substituteInPlace pyproject.toml \
+                      --replace-fail "author = [" "authors = [" \
+                      --replace-fail "flit_core<4" "flit_core"
+                  '';
+                });
+              })
+            ];
+          })
+        ];
       };
       powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
       system.stateVersion = "26.11";

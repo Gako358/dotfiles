@@ -16,6 +16,8 @@ _: {
           # psycopg 3.3.5 turned the private `_encodings._py_codecs` dict that
           # pgadmin 9.14 mutates into a tuple; rebuild the old dict shape.
           (pkgs.pgadmin4-desktopmode.overridePythonAttrs (old: {
+            # Installs no metadata under nixpkgs' pname "pgadmin".
+            dontCheckPythonMetadata = true;
             postPatch =
               (old.postPatch or "")
               + ''
