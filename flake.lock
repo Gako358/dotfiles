@@ -111,11 +111,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798370568,
-        "narHash": "sha256-n38jzAXX3wtE71PUkmJk/kB5MSVtQy6OOCK1LYInjbw=",
+        "lastModified": 1798551105,
+        "narHash": "sha256-bgvDh3lFl5U2A5Q36kCBbvRiZ6xOLFz+Bq0UoW7Pfjk=",
         "owner": "Gako358",
         "repo": "emacs-flake",
-        "rev": "dc70d4fc6295dacfed53918b05740ad6f0cb5c5a",
+        "rev": "e9aeb9e5ed01ea47f6a2a9d4b0e78f6c67382a7d",
         "type": "github"
       },
       "original": {
@@ -365,11 +365,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798395422,
-        "narHash": "sha256-OZhVo1gzeIX3EMTqCI9n7sBlwdp/J71fcOyxzF4SRtw=",
+        "lastModified": 1798495908,
+        "narHash": "sha256-nNhhvZtFYbw+WlEX45S5WT+BF0Re6uC83+r2HWFmL3A=",
         "owner": "Gako358",
         "repo": "flake-updater",
-        "rev": "8714fd85399bc5bc7d42b01dc5263f1e31a3850a",
+        "rev": "f50147bf478af31eb96014d4a6e493ced1690111",
         "type": "github"
       },
       "original": {
