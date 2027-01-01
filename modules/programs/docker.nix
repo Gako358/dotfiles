@@ -7,7 +7,10 @@
       ...
     }:
     {
-      imports = [ inputs.emacs-flake.nixosModules.eca-docker-proxy ];
+      imports = [
+        inputs.emacs-flake.nixosModules.eca-docker-proxy
+        inputs.gakode.nixosModules.docker-proxy
+      ];
 
       virtualisation = {
         podman.enable = true;
@@ -26,9 +29,15 @@
       environment.systemPackages = with pkgs; [
         docker-compose
       ];
-      services.eca-docker-proxy = {
-        enable = config.environment.desktop.develop;
-        users = [ "merrinx" ];
+      services = {
+        eca-docker-proxy = {
+          enable = config.environment.desktop.develop;
+          users = [ "merrinx" ];
+        };
+        gakode-docker-proxy = {
+          enable = config.environment.desktop.enable && config.environment.desktop.develop;
+          users = [ "merrinx" ];
+        };
       };
     };
 }

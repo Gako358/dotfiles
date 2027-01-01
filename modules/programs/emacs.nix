@@ -17,11 +17,6 @@ _: {
         (lib.mkIf (desktop.enable && desktop.develop) {
           programs.merrinx-emacs.enable = true;
 
-          programs.fish.shellAliases = {
-            vim = "emacs-minimal";
-            vi = "emacs-minimal";
-          };
-
           sops = lib.mkIf osConfig.service.sops.enable {
             secrets = {
               "forge_auth" = { };

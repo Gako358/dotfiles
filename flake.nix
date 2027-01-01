@@ -32,6 +32,15 @@
         pre-commit-hooks-nix.follows = "pre-commit-hooks-nix";
       };
     };
+    gakode = {
+      url = "github:Gako358/gakode";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        import-tree.follows = "import-tree";
+        nixpkgs.follows = "nixpkgs";
+        pre-commit-hooks-nix.follows = "pre-commit-hooks-nix";
+      };
+    };
     hardware.url = "github:nixos/nixos-hardware";
     hyprland.url = "github:hyprwm/hyprland";
     hypridle = {

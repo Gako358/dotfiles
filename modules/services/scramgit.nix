@@ -30,6 +30,7 @@ _: {
         flake-updater = "Projects/flake-updater";
         flakeUI = "Projects/flakeUI";
         gako358 = "Projects/gako358";
+        gakode = "Projects/gakode";
         interviews = "Projects/interviews";
         jamocha = "Projects/wwwsite/jamocha";
         jrt = "Projects/jrt";

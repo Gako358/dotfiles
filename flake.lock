@@ -396,6 +396,35 @@
         "type": "github"
       }
     },
+    "gakode": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "import-tree": [
+          "import-tree"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pre-commit-hooks-nix": [
+          "pre-commit-hooks-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798833625,
+        "narHash": "sha256-gFxcSCStHTBDfBNX4hZK88T4M3vl1vmDq/Ceq7d+23A=",
+        "owner": "Gako358",
+        "repo": "gakode",
+        "rev": "7653d00796cc766c21b644ea1bd8fcac758666dc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Gako358",
+        "repo": "gakode",
+        "type": "github"
+      }
+    },
     "ghostty": {
       "flake": false,
       "locked": {
@@ -1712,6 +1741,7 @@
         "emacs-flake": "emacs-flake",
         "flake-parts": "flake-parts_3",
         "flake-updater": "flake-updater",
+        "gakode": "gakode",
         "hardware": "hardware",
         "home-manager": "home-manager",
         "hyprfm": "hyprfm",
